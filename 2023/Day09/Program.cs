@@ -11,7 +11,7 @@ IEnumerable<List<int>> GetDeltas(List<int> numbers)
         // We'll skip the last number, to avoid trying to read past the end of the list
         // For each index, construct a new list by subtracting the value of the current index
         // from the value of the next index
-        numbers = numbers[0..^1].Select((x, i) => numbers[i + 1] - x).ToList();
+        numbers = [.. numbers[0..^1].Select((x, i) => numbers[i + 1] - x)];
     }
 }
 
@@ -44,7 +44,7 @@ var part1 = 0;
 var part2 = 0;
 foreach (var line in File.ReadLines("input.txt").Select(line => line.ToNumbers32()))
 {
-    var deltas = GetDeltas(line.ToList()).ToList();
+    var deltas = GetDeltas([.. line]).ToList();
 
     // Part 1 - Look forward and add. Index set to last entry
     part1 += Step(deltas, ^1, (a, b) => a + b);

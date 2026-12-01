@@ -122,7 +122,7 @@ int Traverse(int x, int y, HashSet<(int x, int y)> history)
             continue;
         }
 
-        var dist = Traverse(step.x, step.y, new(history));
+        var dist = Traverse(step.x, step.y, [.. history]);
         if (dist == -1)
         {
             continue;

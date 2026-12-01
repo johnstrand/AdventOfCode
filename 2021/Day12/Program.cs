@@ -1,5 +1,5 @@
 ﻿var links = File.ReadAllLines("input.txt").Select(row => row.Split('-')).Select(row => (a: row[0], b: row[1])).ToList();
-var smallRooms = links.SelectMany(ln => new[] { ln.a, ln.b }).Where(n => n != "start" && n != "end" && n.ToLower() == n).ToList();
+var smallRooms = links.SelectMany(ln => new[] { ln.a, ln.b }).Where(n => n != "start" && n != "end" && n.Equals(n, StringComparison.CurrentCultureIgnoreCase)).ToList();
 
 var paths = new HashSet<string>();
 Step("start", []);
@@ -34,5 +34,5 @@ void Step(string step, List<string> history, string? twice = null)
 
 bool CanVisit(string next, List<string> history, string? extra = null)
 {
-    return next != next.ToLower() || (extra == null || next != extra ? !history.Contains(next) : history.Count(n => n == next) < 2);
+    return !next.Equals(next, StringComparison.CurrentCultureIgnoreCase) || (extra == null || next != extra ? !history.Contains(next) : history.Count(n => n == next) < 2);
 }

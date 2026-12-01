@@ -14,6 +14,6 @@ public static class Input
 
     public static List<string> Read(string path)
     {
-        return File.ReadLines(path).ToList();
+        return [.. File.ReadLines(path)];
     }
 }

@@ -13,7 +13,7 @@ Node ReadNode(Queue<string> data)
     return new Node
     {
         Children = children,
-        Metadata = Enumerable.Range(1, metaDataCount).Select(_ => int.Parse(data.Dequeue())).ToList()
+        Metadata = [.. Enumerable.Range(1, metaDataCount).Select(_ => int.Parse(data.Dequeue()))]
     };
 }
 

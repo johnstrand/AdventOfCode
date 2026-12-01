@@ -17,7 +17,7 @@ void Part2(string input)
     var min = int.MaxValue;
     foreach (var variant in variants)
     {
-        var filtered = new string(input.Where(c => char.ToLower(c) != variant).ToArray());
+        var filtered = new string([.. input.Where(c => char.ToLower(c) != variant)]);
         min = Math.Min(min, Reduce(filtered).Length);
     }
 

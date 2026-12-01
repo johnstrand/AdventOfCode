@@ -17,7 +17,7 @@ foreach (var pair in Input.ReadActual().SelectMany(r => r.Split(',')))
             part1 += i;
         }
 
-        if (Regex.Match(v, @"^(\d+)(\1)+$").Success)
+        if (Regex.IsMatch(v, @"^(\d+)(\1)+$"))
         {
             part2 += i;
         }

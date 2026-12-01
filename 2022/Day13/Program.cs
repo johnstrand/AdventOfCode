@@ -197,7 +197,7 @@ internal static class Parser
         source.Dequeue(); // Remove trailing ]
     }
 
-    private static object ParseNumber(Queue<char> source)
+    private static int ParseNumber(Queue<char> source)
     {
         var num = new StringBuilder();
         while (char.IsNumber(source.Peek()))

@@ -1,7 +1,8 @@
 ﻿namespace AoC.Common;
+
 public class ObjWriter
 {
-    private static readonly List<Point3> vertOffsets =
+    private static readonly List<Point3> _vertOffsets =
     [
         new(0, 0,  0),
         new(0, 0,  1),
@@ -36,7 +37,7 @@ public class ObjWriter
     {
         var faceOffset = _verts.Count;
 
-        _verts.AddRange(vertOffsets.Select(n => (n * size) + pos));
+        _verts.AddRange(_vertOffsets.Select(n => (n * size) + pos));
 
         foreach (var t in triTemplates)
         {

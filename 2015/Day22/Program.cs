@@ -128,26 +128,26 @@ void Round(Player player, Boss boss, int spent, bool part2, List<string> log)
     }
 }
 
-void ApplyEffects(Player p, Boss b, List<string> _log)
+void ApplyEffects(Player p, Boss b, List<string> log)
 {
     if (p.Recharge > 0)
     {
         p.Mana += 101;
         p.Recharge--;
-        _log.Add($"Recharge mana to {p.Mana}, timer is now {p.Recharge}");
+        log.Add($"Recharge mana to {p.Mana}, timer is now {p.Recharge}");
     }
 
     if (p.Shield > 0)
     {
         p.Shield--;
-        _log.Add($"Shield timer is now {p.Shield}");
+        log.Add($"Shield timer is now {p.Shield}");
     }
 
     if (b.Poison > 0)
     {
         b.Health -= 3;
         b.Poison--;
-        _log.Add($"Poison damage to {b.Health}, timer is now {b.Poison}");
+        log.Add($"Poison damage to {b.Health}, timer is now {b.Poison}");
     }
 }
 

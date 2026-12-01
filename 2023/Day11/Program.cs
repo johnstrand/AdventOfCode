@@ -10,7 +10,7 @@ foreach (var line in File.ReadLines("input.txt"))
 {
     if (expansionColumns == null)
     {
-        expansionColumns = Enumerable.Range(0, line.Length).Where(ix => line[ix] == '.').As<int, long>().ToHashSet();
+        expansionColumns = [.. Enumerable.Range(0, line.Length).Where(ix => line[ix] == '.').As<int, long>()];
     }
     else
     {

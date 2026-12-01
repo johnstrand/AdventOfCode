@@ -29,9 +29,7 @@ void Add(long min, long max)
                 {
                     ranges[i] = (Math.Min(min1, min2), Math.Max(max1, max2));
                     ranges.RemoveAt(j);
-#pragma warning disable S127 // "for" loop stop conditions should be invariant
                     j--;
-#pragma warning restore S127 // "for" loop stop conditions should be invariant
                     fix = true;
                 }
             }

@@ -10,7 +10,7 @@ var target = 0L;
 
 for (var i = preamble; i < data.Count; i++)
 {
-    if (!MatchSum(data[i], data.Skip(i - preamble).Take(preamble).ToList()))
+    if (!MatchSum(data[i], [.. data.Skip(i - preamble).Take(preamble)]))
     {
         Console.WriteLine($"Part 1: {data[i]}");
         target = data[i];

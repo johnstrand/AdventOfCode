@@ -21,7 +21,7 @@ Console.WriteLine($"Part 2: {sectorId}");
 
 static string DecodeName(string name, int id)
 {
-    return new string(name.Select(c => (char)(((c - 'a' + id) % 26) + 'a')).ToArray());
+    return new string([.. name.Select(c => (char)(((c - 'a' + id) % 26) + 'a'))]);
 }
 
 static (string name, int id, string checksum) ParseRow(string row)

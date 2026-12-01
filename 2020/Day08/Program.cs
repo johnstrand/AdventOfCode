@@ -11,10 +11,10 @@ var indices = instr.Select((x, i) => x.op == "nop" || x.op == "jmp" ? i : -1).Wh
 
 foreach (var index in indices)
 {
-    var acc = Run(instr.Select((ins, ix) =>
+    var acc = Run([.. instr.Select((ins, ix) =>
     {
         return ix != index ? ins : ins.op == "nop" ? ("jmp", ins.offset) : ("nop", ins.offset);
-    }).ToList(), out var exited);
+    })], out var exited);
 
     if (exited)
     {

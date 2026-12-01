@@ -8,7 +8,7 @@ public class LoopList<T>
 
     public LoopList(in IEnumerable<T> list)
     {
-        _list = list.ToList();
+        _list = [.. list];
         if (_list.Count == 0)
         {
             throw new ArgumentException("Supplied empty was empty", nameof(list));

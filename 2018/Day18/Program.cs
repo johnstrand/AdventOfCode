@@ -4,7 +4,7 @@ Dictionary<int, List<int>> surroundingIndices = [];
 
 for (var index = 0; index < 50 * 50; index++)
 {
-    surroundingIndices.Add(index, SurroundingIndices(index, 50, 50).ToList());
+    surroundingIndices.Add(index, [.. SurroundingIndices(index, 50, 50)]);
 }
 var state = string.Concat(File.ReadAllLines("Input.txt")).ToCharArray();
 var limit = 100000000;
@@ -43,8 +43,8 @@ void Display(char[] state, int w)
 
 char[] Mutate(char[] state, int w, int h)
 {
-    return state.Select((grid, index) =>
-        Map(grid, surroundingIndices[index].Select(i => state[i]).ToArray())).ToArray();
+    return [.. state.Select((grid, index) =>
+        Map(grid, [.. surroundingIndices[index].Select(i => state[i])]))];
 }
 
 char Map(char value, char[] surrounding)

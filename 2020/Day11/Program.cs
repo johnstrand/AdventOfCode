@@ -51,7 +51,7 @@
 
 char[][] Copy(char[][] field)
 {
-    return field.Select(f => f.ToArray()).ToArray();
+    return [.. field.Select(f => f.ToArray())];
 }
 
 int Neighbors2(int x, int y, char[][] field)

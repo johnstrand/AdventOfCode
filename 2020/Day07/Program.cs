@@ -20,7 +20,7 @@ foreach (var row in File.ReadAllLines("input.txt"))
     }
 
     var v = Regex.Matches(values, @"(\d+) (.+?) bags?");
-    rules[name] = v.Select(m => (m.Groups[2].Value, int.Parse(m.Groups[1].Value))).ToList();
+    rules[name] = [.. v.Select(m => (m.Groups[2].Value, int.Parse(m.Groups[1].Value)))];
 }
 
 var part1 = 0;

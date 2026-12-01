@@ -4,65 +4,63 @@ using System.Text.RegularExpressions;
 // TODO: Check this out and see if it is ok
 Log.EnableVerbose = true;
 var opcodeCandidates = new Dictionary<int, HashSet<string>>();
-using (var reader = new StreamReader("Input.txt"))
+using var reader = new StreamReader("Input.txt");
+var count = 0;
+while (!reader.EndOfStream)
 {
-    var count = 0;
-    while (!reader.EndOfStream)
+    var header = reader.ReadLine();
+    if (header?.Length == 0)
     {
-        var header = reader.ReadLine();
-        if (header?.Length == 0)
-        {
-            break;
-        }
-        var initialState = Machine.ParseState(header);
-        var op = Operation.Parse(reader.ReadLine());
-        var targetState = Machine.ParseState(reader.ReadLine());
-        var candidates = Machine.Discover(initialState, targetState, op).ToList();
-        if (!opcodeCandidates.TryGetValue(op.Code, out var value))
-        {
-            opcodeCandidates.Add(op.Code, new HashSet<string>(candidates));
-        }
-        else
-        {
-            opcodeCandidates[op.Code] = new HashSet<string>(candidates.Where(value.Contains));
-        }
-        reader.ReadLine(); // Skip blank
-        if (candidates.Count > 2)
-        {
-            count++;
-        }
+        break;
     }
-    Log.Write($"Found {count} samples matching 3 or more op codes");
-    while (opcodeCandidates.Any(c => c.Value.Count > 1))
+    var initialState = Machine.ParseState(header);
+    var op = Operation.Parse(reader.ReadLine());
+    var targetState = Machine.ParseState(reader.ReadLine());
+    var candidates = Machine.Discover(initialState, targetState, op).ToList();
+    if (!opcodeCandidates.TryGetValue(op.Code, out var value))
     {
-        var singles = new HashSet<string>(opcodeCandidates.Where(c => c.Value.Count == 1).SelectMany(c => c.Value));
-        foreach (var c in opcodeCandidates)
-        {
-            if (c.Value.Count == 1)
-            {
-                continue;
-            }
-            c.Value.RemoveWhere(singles.Contains);
-        }
+        opcodeCandidates.Add(op.Code, [.. candidates]);
     }
-    var opcodes = opcodeCandidates.ToDictionary(v => v.Key, v => v.Value.First());
-    var regs = new int[4];
-    while (!reader.EndOfStream)
+    else
     {
-        var row = reader.ReadLine();
-        if (string.IsNullOrWhiteSpace(row))
+        opcodeCandidates[op.Code] = [.. candidates.Where(value.Contains)];
+    }
+    reader.ReadLine(); // Skip blank
+    if (candidates.Count > 2)
+    {
+        count++;
+    }
+}
+Log.Write($"Found {count} samples matching 3 or more op codes");
+while (opcodeCandidates.Any(c => c.Value.Count > 1))
+{
+    var singles = new HashSet<string>(opcodeCandidates.Where(c => c.Value.Count == 1).SelectMany(c => c.Value));
+    foreach (var c in opcodeCandidates)
+    {
+        if (c.Value.Count == 1)
         {
             continue;
         }
-        Console.Write($"[{string.Join(", ", regs.Select(r => r.ToString("000")))}]\r");
-        var op = Operation.Parse(row);
-        regs = Machine.Execute(opcodes[op.Code], regs, op);
-        Thread.Sleep(10);
+        c.Value.RemoveWhere(singles.Contains);
+    }
+}
+var opcodes = opcodeCandidates.ToDictionary(v => v.Key, v => v.Value.First());
+var regs = new int[4];
+while (!reader.EndOfStream)
+{
+    var row = reader.ReadLine();
+    if (string.IsNullOrWhiteSpace(row))
+    {
+        continue;
     }
     Console.Write($"[{string.Join(", ", regs.Select(r => r.ToString("000")))}]\r");
-    Console.WriteLine();
-    Console.Read();
+    var op = Operation.Parse(row);
+    regs = Machine.Execute(opcodes[op.Code], regs, op);
+    Thread.Sleep(10);
 }
+Console.Write($"[{string.Join(", ", regs.Select(r => r.ToString("000")))}]\r");
+Console.WriteLine();
+Console.Read();
 
 internal static class Log
 {
@@ -106,7 +104,7 @@ internal static class Machine
 
     public static int[] ParseState(string input)
     {
-        return Regex.Match(input, @"\[(.+)\]").Groups[1].Value.Split(',').Select(int.Parse).ToArray();
+        return [.. Regex.Match(input, @"\[(.+)\]").Groups[1].Value.Split(',').Select(int.Parse)];
     }
     public static int[] Execute(string code, int[] state, Operation op)
     {
@@ -162,7 +160,6 @@ internal static class Machine
         return true;
     }
 
-#pragma warning disable RCS1163 // Unused parameter.
 #pragma warning disable IDE0060 // Remove unused parameter
     public static int[] Addr(int a, int b, int c, int[] regs)
     {

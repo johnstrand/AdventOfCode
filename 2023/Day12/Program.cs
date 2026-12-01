@@ -21,7 +21,7 @@ static IEnumerable<char[]> ProduceMasks(string mask)
 static List<int> Collapse(char[] arr)
 {
     var groups = new string(arr).Split('.', StringSplitOptions.RemoveEmptyEntries);
-    return groups.Select(g => g.Length).ToList();
+    return [.. groups.Select(g => g.Length)];
 }
 
 var part1 = 0;

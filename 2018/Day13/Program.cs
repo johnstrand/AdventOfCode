@@ -7,13 +7,11 @@ var reader = new Board(input);
 
 var grid = Grid.Parse(input);
 
-using (var draw = new ImageDraw((grid.Width * 10) + 5, (grid.Height * 10) + 5))
+using var draw = new ImageDraw((grid.Width * 10) + 5, (grid.Height * 10) + 5);
+while (!grid.Draw(draw))
 {
-    while (!grid.Draw(draw))
-    {
-        draw.Recycle();
-        //Thread.Sleep(100);
-    }
+    draw.Recycle();
+    //Thread.Sleep(100);
 }
 
 internal class Mover(int x, int y, Direction dir)

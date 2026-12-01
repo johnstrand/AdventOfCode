@@ -47,8 +47,8 @@ internal class Field(string name, List<string> data)
 
     public string Top => data[0];
     public string Bottom => data[^1];
-    public string Left => new(data.Select(r => r[0]).ToArray());
-    public string Right => new(data.Select(r => r[width - 1]).ToArray());
+    public string Left => new([.. data.Select(r => r[0])]);
+    public string Right => new([.. data.Select(r => r[width - 1])]);
 
     public Field Dump()
     {
@@ -59,7 +59,7 @@ internal class Field(string name, List<string> data)
 
     private static string Reverse(string data)
     {
-        return new string(data.Reverse().ToArray());
+        return new string([.. data.Reverse()]);
     }
 
     public static List<int> CreateRotationMatrix(int size)
@@ -95,7 +95,7 @@ internal class Field(string name, List<string> data)
         var final = new List<string>();
         for (var offset = 0; offset < rotated.Count; offset += size)
         {
-            final.Add(new string(rotated.Skip(offset).Take(size).ToArray()));
+            final.Add(new string([.. rotated.Skip(offset).Take(size)]));
         }
         return final;
     }

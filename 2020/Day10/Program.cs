@@ -36,7 +36,7 @@ long Search(long current, long target, List<long> options)
     {
         if (!paths.TryGetValue(opt, out var value))
         {
-            value = Search(opt, target, options.Where(o => o > opt).ToList());
+            value = Search(opt, target, [.. options.Where(o => o > opt)]);
             paths[opt] = value;
         }
         sum += value;

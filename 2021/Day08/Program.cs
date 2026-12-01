@@ -93,7 +93,7 @@ void DrawMappedSequences(List<char> connections, params string[] sequences)
     var mappings = connections.Zip(wires).ToDictionary(kv => kv.First, kv => kv.Second);
     const string bar = "  ****  ";
     const string side = " *      ";
-    var rside = new string(side.Reverse().ToArray());
+    var rside = new string([.. side.Reverse()]);
 
     var msequences = sequences.Select(seq => string.Concat(seq.Select(c => mappings[c]))).ToArray();
 
@@ -111,7 +111,7 @@ void DrawSequences(params string[] sequences)
 {
     const string bar = "  ****  ";
     const string side = " *      ";
-    var rside = new string(side.Reverse().ToArray());
+    var rside = new string([.. side.Reverse()]);
 
     Each(sequences, ('a', bar));
     Each(sequences, ('b', side), ('c', rside));
@@ -127,7 +127,7 @@ void Each(string[] sequences, params (char cond, string? value)[] values)
 {
     foreach (var sequence in sequences)
     {
-        Console.Write(Mix(9, values.Select(v => sequence.Contains(v.cond) ? v.value : null).ToArray()));
+        Console.Write(Mix(9, [.. values.Select(v => sequence.Contains(v.cond) ? v.value : null)]));
     }
     Console.WriteLine();
 }

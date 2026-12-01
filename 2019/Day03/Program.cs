@@ -3,7 +3,7 @@ Dictionary<Point, int> nodeCount = [];
 
 var wires = File.ReadAllLines("input.txt");
 
-using var window = new RenderWindow(new SFML.Window.VideoMode(800, 600), "Advent of Code");
+using var window = new RenderWindow(new SFML.Window.VideoMode(new SFML.System.Vector2u(800, 600)), "Advent of Code");
 using var dotTexture = new Texture("dot.png");
 using var dot = new Sprite(dotTexture);
 dot.Scale = new SFML.System.Vector2f(10, 10);
@@ -75,7 +75,7 @@ void Eval(List<string> instr, Point pos, Sprite dot)
     }
     Task.Delay(10).Wait();
 
-    Eval(instr.Skip(1).ToList(), pos, dot);
+    Eval([.. instr.Skip(1)], pos, dot);
 }
 
 internal struct Point(int x, int y)

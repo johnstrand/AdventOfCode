@@ -111,7 +111,7 @@ internal struct Line
 
 internal class Board(int w, int h)
 {
-    private readonly List<char> _data = Enumerable.Repeat(' ', w * h).ToList();
+    private readonly List<char> _data = [.. Enumerable.Repeat(' ', w * h)];
     private readonly int _w = w;
 
     public int Index(int x, int y) => (y * _w) + x;

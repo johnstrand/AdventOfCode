@@ -49,7 +49,7 @@ void CreateGroups(List<long> numbers, long sum, List<long> combo)
 {
     if (sum == 0)
     {
-        combos.Add(new HashSet<long>(combo));
+        combos.Add([.. combo]);
         return;
     }
     if (sum < 0)
@@ -59,6 +59,6 @@ void CreateGroups(List<long> numbers, long sum, List<long> combo)
 
     foreach (var number in numbers)
     {
-        CreateGroups(numbers.Where(n => n > number).ToList(), sum - number, [.. combo, number]);
+        CreateGroups([.. numbers.Where(n => n > number)], sum - number, [.. combo, number]);
     }
 }
